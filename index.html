@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deckotech Decking &amp; Fencing — Get a Free Quote</title>
-<meta name="description" content="Composite decking and fencing systems built to outlast wood. Low maintenance, engineered performance, up to 25-year materials warranty. Get a free quote today.">
+<title>Composite Decking, Cladding &amp; Fencing — Call for Pricing | Brazilian Lumber, Authorized Deckotech Dealer</title>
+<meta name="description" content="Composite decking, cladding, and fencing that outlasts wood without the upkeep, at a better price. Brazilian Lumber is an authorized Deckotech dealer. Call now for pricing.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!--
+  TODO (Brazilian Lumber): the phone number "(555) 010-2026" used in every
+  Call Now / tel: link on this page is a PLACEHOLDER. Replace it everywhere
+  (search for 5550102026) with the real call-tracking number before this
+  page goes live behind any paid traffic.
+-->
 <style>
   :root{
     --orange:#FF5623;
@@ -57,7 +63,7 @@
   p{line-height:1.65;color:var(--iron-soft);}
 
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    display:inline-flex;align-items:center;justify-content:center;gap:.55em;
     padding:.95em 1.7em;font-weight:700;font-size:.95rem;border-radius:var(--radius);
     border:1.5px solid transparent;cursor:pointer;white-space:nowrap;
     transition:transform .3s var(--ease),background .25s,color .25s,border-color .25s;
@@ -71,6 +77,7 @@
   .btn-ghost-light:hover{background:var(--marshmallow);color:var(--iron);}
   .btn-block{width:100%;}
   .btn-sm{padding:.7em 1.3em;font-size:.85rem;}
+  .icon-phone{width:1em;height:1em;flex:none;}
 
   /* ---------- HEADER ---------- */
   header{
@@ -87,9 +94,9 @@
   .logo img{height:100%;width:auto;filter:brightness(0) invert(1);transition:filter .4s;}
   header.solid .logo img{filter:none;}
 
-  nav.primary-nav{display:flex;align-items:center;gap:1.75rem;}
+  nav.primary-nav{display:flex;align-items:center;gap:1.6rem;}
   nav.primary-nav a{
-    font-size:.87rem;font-weight:600;color:var(--marshmallow);
+    font-size:.86rem;font-weight:600;color:var(--marshmallow);
     position:relative;padding:.2em 0;transition:color .3s;
   }
   header.solid nav.primary-nav a{color:var(--iron-soft);}
@@ -101,37 +108,67 @@
   nav.primary-nav a.active-link,nav.primary-nav a:hover{color:var(--orange);}
 
   .nav-cta{display:flex;align-items:center;gap:1rem;}
-  .nav-cta .btn{padding:.72em 1.35em;font-size:.85rem;}
+  .nav-cta .btn{padding:.68em 1.2em;font-size:.82rem;}
   .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:.5em;}
   .burger span{width:22px;height:2px;background:var(--marshmallow);transition:background .3s;}
   header.solid .burger span{background:var(--iron);}
 
   /* ---------- HERO ---------- */
-  .hero{
-    position:relative;min-height:100svh;display:flex;align-items:flex-end;
-    color:var(--marshmallow);overflow:hidden;
-  }
+  .hero{position:relative;background:var(--iron);color:var(--marshmallow);padding:7.5rem 0 3.5rem;overflow:hidden;}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
   .hero::before{
     content:"";position:absolute;inset:0;z-index:1;
-    background:linear-gradient(0deg,rgba(12,10,8,.92) 0%,rgba(12,10,8,.5) 44%,rgba(12,10,8,.62) 100%);
+    background:linear-gradient(180deg,rgba(12,10,8,.88) 0%,rgba(12,10,8,.82) 45%,rgba(12,10,8,.94) 100%);
   }
-  .hero-content{position:relative;z-index:2;padding:9rem 0 3.2rem;width:100%;}
-  .hero-content .eyebrow{color:var(--orange);animation:fadeUp .9s var(--ease) both;}
+  .hero-content{position:relative;z-index:2;width:100%;}
+  .hero-text{max-width:680px;margin:0 auto;text-align:center;}
+  .hero-content .eyebrow{color:var(--orange);justify-content:center;animation:fadeUp .9s var(--ease) both;}
   .hero-content .eyebrow::before{background:var(--orange);}
-  .hero-content h1{font-size:clamp(2.3rem,5.4vw,4.4rem);max-width:19ch;margin-bottom:1.05rem;animation:fadeUp 1s var(--ease) .15s both;}
-  .hero-content h1 em{color:var(--orange);font-style:normal;}
-  .hero-content p.lede{color:rgba(253,252,244,.86);max-width:48ch;font-size:1.05rem;margin-bottom:1.9rem;animation:fadeUp 1s var(--ease) .3s both;}
-  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.2rem;animation:fadeUp 1s var(--ease) .45s both;}
+  .hero-content h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:23ch;margin:0 auto 1.05rem;animation:fadeUp 1s var(--ease) .15s both;}
+  .hero-content p.lede{color:rgba(253,252,244,.86);max-width:54ch;font-size:1.02rem;margin:0 auto;animation:fadeUp 1s var(--ease) .3s both;}
+
+  .dealer-line{
+    display:flex;align-items:center;justify-content:center;gap:.5em;margin:1.2rem auto 0;
+    font-size:.82rem;color:rgba(253,252,244,.72);animation:fadeUp 1s var(--ease) .4s both;
+  }
+  .dealer-line svg{width:15px;height:15px;color:var(--orange);flex:none;}
+
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1.7rem 0 0;animation:fadeUp 1s var(--ease) .5s both;}
   .hero-ctas .btn{font-size:1rem;padding:1.05em 1.9em;}
 
-  .stat-strip{
-    display:grid;grid-template-columns:repeat(4,auto);gap:clamp(1.4rem,4vw,3.2rem);
-    border-top:1px solid rgba(253,252,244,.22);padding-top:1.5rem;
-    animation:fadeUp 1s var(--ease) .6s both;
+  .spotlight{
+    max-width:960px;margin:2.8rem auto 0;background:var(--marshmallow);color:var(--iron);
+    display:grid;grid-template-columns:1.05fr .95fr;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);
+    animation:fadeUp 1s var(--ease) .65s both;
   }
-  .stat-strip .stat b{display:block;font-family:'Roboto Mono',monospace;font-size:1.4rem;font-weight:600;color:var(--marshmallow);}
+  .spotlight-media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--stone);}
+  .spotlight-media img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease);}
+  .spotlight-ribbon{
+    position:absolute;top:1rem;left:1rem;background:var(--orange);color:var(--marshmallow);
+    font-family:'Roboto Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:.45em .9em;border-radius:100px;
+  }
+  .spotlight-body{padding:clamp(1.4rem,3vw,2rem);display:flex;flex-direction:column;}
+  .spotlight-body .tier-app{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--orange);text-transform:uppercase;margin-bottom:.4rem;display:block;}
+  .spotlight-body h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin-bottom:.55rem;}
+  .spotlight-body p.tier-copy{font-size:.9rem;margin-bottom:1rem;}
+  .spotlight-body .btn{margin-top:auto;}
+
+  .stat-strip{
+    display:grid;grid-template-columns:repeat(4,auto);gap:clamp(1.2rem,3vw,2.6rem);justify-content:center;
+    border-top:1px solid rgba(253,252,244,.18);padding-top:1.5rem;margin:2.4rem auto 0;max-width:900px;
+    animation:fadeUp 1s var(--ease) .8s both;
+  }
+  .stat-strip .stat{text-align:center;}
+  .stat-strip .stat b{display:block;font-family:'Roboto Mono',monospace;font-size:1.3rem;font-weight:600;color:var(--marshmallow);}
   .stat-strip .stat span{font-size:.7rem;letter-spacing:.05em;color:rgba(253,252,244,.65);}
+
+  /* ---------- CALL BANNER ---------- */
+  .call-banner{background:var(--iron);color:var(--marshmallow);text-align:center;padding:clamp(2.6rem,6vw,4rem) 0;}
+  .call-banner .eyebrow{justify-content:center;}
+  .call-banner h2{color:var(--marshmallow);font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:.9rem;max-width:24ch;margin-left:auto;margin-right:auto;}
+  .call-banner p{color:rgba(253,252,244,.7);max-width:52ch;margin:0 auto 1.7rem;}
+  .call-banner .btn{font-size:1.02rem;padding:1.05em 2rem;}
 
   /* ---------- SECTION SHELL ---------- */
   .section{padding:clamp(3.6rem,7vw,6rem) 0;}
@@ -140,6 +177,7 @@
   .section-head p.lede{margin-top:.8rem;font-size:1rem;}
   .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
   .section-head.center .eyebrow{justify-content:center;}
+  .section-cta-line{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;font-size:.92rem;color:var(--iron-soft);}
 
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
   .reveal.in{opacity:1;transform:translateY(0);}
@@ -155,6 +193,9 @@
   .why-strip .why-item:nth-child(3){transition-delay:.18s;}
   .why-strip .why-item:nth-child(4){transition-delay:.27s;}
 
+  .audience-grid .audience-card:nth-child(1){transition-delay:0ms;}
+  .audience-grid .audience-card:nth-child(2){transition-delay:.12s;}
+
   .tier-grid .tier-card:nth-child(1){transition-delay:0ms;}
   .tier-grid .tier-card:nth-child(2){transition-delay:.12s;}
   .tier-grid .tier-card:nth-child(3){transition-delay:.24s;}
@@ -165,11 +206,13 @@
   .gallery-grid .g-item:nth-child(4){transition-delay:.3s;}
 
   .faq-list .faq-item:nth-child(1){transition-delay:0ms;}
-  .faq-list .faq-item:nth-child(2){transition-delay:.08s;}
-  .faq-list .faq-item:nth-child(3){transition-delay:.16s;}
-  .faq-list .faq-item:nth-child(4){transition-delay:.24s;}
-  .faq-list .faq-item:nth-child(5){transition-delay:.32s;}
-  .faq-list .faq-item:nth-child(6){transition-delay:.4s;}
+  .faq-list .faq-item:nth-child(2){transition-delay:.07s;}
+  .faq-list .faq-item:nth-child(3){transition-delay:.14s;}
+  .faq-list .faq-item:nth-child(4){transition-delay:.21s;}
+  .faq-list .faq-item:nth-child(5){transition-delay:.28s;}
+  .faq-list .faq-item:nth-child(6){transition-delay:.35s;}
+  .faq-list .faq-item:nth-child(7){transition-delay:.42s;}
+  .faq-list .faq-item:nth-child(8){transition-delay:.49s;}
 
   .warranty-grid > div:first-child > *:nth-child(1){transition-delay:0ms;}
   .warranty-grid > div:first-child > *:nth-child(2){transition-delay:.12s;}
@@ -177,27 +220,35 @@
   .warranty-grid > div:first-child > *:nth-child(4){transition-delay:.36s;}
   .warranty-card{transition-delay:.12s;}
 
-  .quote-info > *:nth-child(1){transition-delay:0ms;}
-  .quote-info > *:nth-child(2){transition-delay:.12s;}
-  .quote-info > *:nth-child(3){transition-delay:.24s;}
-  .quote-info > *:nth-child(4){transition-delay:.36s;}
-  form.quote-form{transition-delay:.12s;}
-
   /* ---------- WHY STRIP ---------- */
   .why-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;}
   .why-item{
     background:var(--marshmallow);border-top:2px solid var(--iron);padding:1.4rem 1.3rem 1.6rem;
     transition:border-color .3s,transform .3s var(--ease);
   }
+  .section.tint .why-item{background:var(--marshmallow);}
   .why-item:hover{border-color:var(--orange);transform:translateY(-3px);}
   .why-icon{width:32px;height:32px;color:var(--orange);margin-bottom:.9rem;}
   .why-icon svg{width:100%;height:100%;}
   .why-item h3{font-size:1rem;margin-bottom:.4rem;}
   .why-item p{font-size:.86rem;margin:0;}
+  .why-strip + .gallery-lede{margin-top:clamp(2.4rem,5vw,3.2rem);margin-bottom:1.4rem;}
+
+  /* ---------- AUDIENCE ---------- */
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .audience-card{background:var(--marshmallow);border:1px solid rgba(20,20,20,.08);padding:clamp(1.6rem,3vw,2.2rem);display:flex;flex-direction:column;}
+  .section.tint .audience-card{background:var(--marshmallow);}
+  .audience-card .aud-tag{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--orange);text-transform:uppercase;margin-bottom:.6rem;display:block;}
+  .audience-card h3{font-size:1.3rem;margin-bottom:.9rem;}
+  .audience-points{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.4rem;}
+  .audience-points li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--iron-soft);}
+  .audience-points li::before{content:"";width:6px;height:6px;margin-top:.5em;background:var(--orange);flex:none;border-radius:1px;}
+  .audience-card .btn{margin-top:auto;align-self:flex-start;}
 
   /* ---------- TIER CARDS ---------- */
   .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
   .tier-grid.two-up{grid-template-columns:repeat(2,1fr);}
+  .tier-grid.one-up{grid-template-columns:1fr;max-width:640px;margin:0 auto;}
   .tier-card{background:var(--marshmallow);border:1px solid rgba(20,20,20,.08);display:flex;flex-direction:column;overflow:hidden;}
   .section.tint .tier-card{background:var(--marshmallow);}
   .tier-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone);}
@@ -284,40 +335,39 @@
   .faq-a p{padding:0 0 1.4rem;font-size:.92rem;max-width:68ch;}
   .faq-item.open .faq-a{max-height:280px;}
 
-  /* ---------- QUOTE FORM ---------- */
-  .quote{background:var(--iron);color:var(--marshmallow);position:relative;}
-  .quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.2rem,5vw,4.5rem);}
-  .quote-info .eyebrow{color:var(--orange);}
-  .quote-info .eyebrow::before{background:var(--orange);}
-  .quote-info h2{color:var(--marshmallow);}
-  .quote-info p{color:rgba(253,252,244,.72);}
-  .quote-reasons{margin-top:1.8rem;display:flex;flex-direction:column;gap:.9rem;}
-  .quote-reasons li{display:flex;gap:.75rem;align-items:flex-start;font-size:.9rem;color:rgba(253,252,244,.85);}
-  .quote-reasons li::before{content:"";width:8px;height:8px;margin-top:.42em;background:var(--orange);flex:none;}
-
-  form.quote-form{background:rgba(253,252,244,.04);border:1px solid rgba(253,252,244,.16);padding:clamp(1.5rem,3vw,2.2rem);display:grid;gap:1rem;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-  label{font-size:.76rem;letter-spacing:.03em;color:rgba(253,252,244,.7);display:block;margin-bottom:.4rem;}
-  input,select,textarea{
-    width:100%;background:rgba(253,252,244,.06);border:1px solid rgba(253,252,244,.25);
-    color:var(--marshmallow);padding:.78em .9em;font-family:'Inter',sans-serif;font-size:.93rem;border-radius:var(--radius);
+  /* ---------- SAMPLE (secondary) ---------- */
+  .sample{background:var(--vapor);}
+  .sample-inner{max-width:640px;margin:0 auto;text-align:center;}
+  .sample-inner .eyebrow{justify-content:center;}
+  .sample-inner h2{font-size:clamp(1.35rem,2.6vw,1.7rem);margin-bottom:.6rem;}
+  .sample-inner > p{max-width:52ch;margin:0 auto 1.8rem;}
+  form.sample-form{
+    background:var(--marshmallow);border:1px solid rgba(20,20,20,.1);padding:clamp(1.3rem,2.6vw,1.8rem);
+    display:grid;gap:.9rem;text-align:left;max-width:560px;margin:0 auto;
   }
-  input::placeholder,textarea::placeholder{color:rgba(253,252,244,.4);}
-  select option{color:var(--iron);}
-  textarea{resize:vertical;min-height:88px;}
-  .quote-form .btn-primary{width:100%;padding:1em;font-size:.95rem;margin-top:.2rem;}
-  .form-note{font-size:.7rem;color:rgba(253,252,244,.5);text-align:center;margin:0;}
-  .form-success{display:none;background:rgba(255,86,35,.12);border:1px solid var(--orange);padding:1.1rem;font-size:.9rem;color:var(--marshmallow);}
-  .form-success.show{display:block;}
-  .quote-form.submitted .field-wrap{display:none;}
+  form.sample-form label{font-size:.76rem;letter-spacing:.03em;color:var(--iron-soft);display:block;margin-bottom:.4rem;}
+  .sample-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  form.sample-form input,form.sample-form select,form.sample-form textarea{
+    width:100%;background:var(--marshmallow);border:1px solid rgba(20,20,20,.18);color:var(--iron);
+    padding:.78em .9em;font-family:'Inter',sans-serif;font-size:.93rem;border-radius:var(--radius);
+  }
+  form.sample-form input::placeholder,form.sample-form textarea::placeholder{color:var(--stone);}
+  form.sample-form select option{color:var(--iron);}
+  form.sample-form textarea{resize:vertical;min-height:80px;}
+  form.sample-form .btn-ghost-dark{width:100%;padding:.9em;}
+  .sample-form .form-note{font-size:.7rem;color:var(--stone);text-align:center;margin:0;}
+  .sample-form .form-success{display:none;background:rgba(255,86,35,.08);border:1px solid var(--orange);padding:1rem;font-size:.88rem;color:var(--iron);}
+  .sample-form .form-success.show{display:block;}
+  .sample-form.submitted .field-wrap{display:none;}
 
   /* ---------- FOOTER ---------- */
   footer{background:var(--iron);border-top:1px solid rgba(253,252,244,.12);padding:2.2rem 0;color:rgba(253,252,244,.55);}
   .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
   .footer-logo img{height:26px;filter:brightness(0) invert(1);}
-  .footer-legal{font-size:.75rem;max-width:60ch;color:rgba(253,252,244,.45);margin-top:1.2rem;}
-  .footer-links{display:flex;gap:1.4rem;font-size:.8rem;}
+  .footer-links{display:flex;align-items:center;gap:1.4rem;font-size:.8rem;}
   .footer-links a:hover{color:var(--orange);}
+  .footer-call{color:var(--orange);font-weight:700;display:inline-flex;align-items:center;gap:.4em;}
+  .footer-legal{font-size:.75rem;max-width:64ch;color:rgba(253,252,244,.45);margin-top:1.2rem;}
 
   /* ---------- MOBILE STICKY CTA ---------- */
   .mobile-cta{
@@ -338,11 +388,11 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:1024px){
     .why-strip{grid-template-columns:repeat(2,1fr);}
+    .audience-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;}
     .tier-grid{grid-template-columns:repeat(2,1fr);}
     .tier-grid.two-up{grid-template-columns:1fr;max-width:520px;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);}
     .warranty-grid{grid-template-columns:1fr;}
-    .quote-grid{grid-template-columns:1fr;}
   }
   @media (max-width:860px){
     nav.primary-nav{
@@ -356,6 +406,8 @@
     .burger{display:flex;z-index:101;}
     .nav-cta .btn-primary{display:none;}
     .mobile-cta{display:block;}
+    .spotlight{grid-template-columns:1fr;}
+    .spotlight-media{aspect-ratio:16/10;}
     .stat-strip{grid-template-columns:repeat(2,auto);row-gap:1.1rem;}
     body{padding-bottom:64px;}
   }
@@ -364,7 +416,7 @@
     .tier-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
     .g-item.wide{grid-column:span 2;}
-    .form-row{grid-template-columns:1fr;}
+    .sample-form .form-row{grid-template-columns:1fr;}
     .footer-row{flex-direction:column;align-items:flex-start;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -379,15 +431,18 @@
   <div class="wrap">
     <span class="logo"><img src="assets/logo/logo-type.svg" alt="Deckotech"></span>
     <nav class="primary-nav" id="primaryNav">
+      <a href="#cladding">Cladding</a>
       <a href="#decking">Decking</a>
       <a href="#fencing">Fencing</a>
-      <a href="#why">Why Deckotech</a>
+      <a href="#why">Why Us</a>
       <a href="#warranty">Warranty</a>
-      <a href="#gallery">Gallery</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a href="#quote" class="btn btn-primary">Get a Quote</a>
+      <a href="tel:+15550102026" class="btn btn-primary">
+        <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+        Call (555) 010-2026
+      </a>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNav">
         <span></span><span></span><span></span>
       </button>
@@ -399,55 +454,159 @@
   <img class="hero-bg" src="assets/img/hero/hero-prestige-decking.jpeg" alt="Prestige composite decking installed on an outdoor patio">
   <div class="hero-content">
     <div class="wrap">
-      <p class="eyebrow">Composite Decking &amp; Fencing Systems</p>
-      <h1>Decking and fencing built to outlast wood, <em>without the upkeep.</em></h1>
-      <p class="lede">Deckotech engineers low-maintenance composite decking and fencing for real outdoor projects: no sanding, no staining, no rot. Tell us about your project and get a free, no-obligation quote.</p>
-      <div class="hero-ctas">
-        <a href="#quote" class="btn btn-primary">Get a Quote</a>
-        <a href="#decking" class="btn btn-ghost-light">See Decking &amp; Fencing</a>
+      <div class="hero-text">
+        <p class="eyebrow">Authorized Deckotech Dealer</p>
+        <h1>Composite decking, cladding &amp; fencing that outlasts wood — no upkeep, better price.</h1>
+        <p class="lede">Brazilian Lumber stocks genuine Deckotech composite decking, cladding, and fencing for homeowners and contractors. No sanding. No staining. No rot. Just call for pricing.</p>
+        <div class="hero-ctas">
+          <a href="tel:+15550102026" class="btn btn-primary">
+            <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+            Call for Pricing
+          </a>
+          <a href="#cladding" class="btn btn-ghost-light">See Grid Cladding ↓</a>
+        </div>
+        <p class="dealer-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Brazilian Lumber is an authorized Deckotech dealer — every board and panel is genuine.
+        </p>
       </div>
+
+      <div class="spotlight" data-tier="spotlight-cladding">
+        <div class="spotlight-media">
+          <span class="spotlight-ribbon">Best Seller</span>
+          <img src="assets/img/cladding/prestige-royal-teak.jpeg" alt="Prestige Grid Cladding 1x8, royal teak finish">
+        </div>
+        <div class="spotlight-body">
+          <span class="tier-app">Prestige Grid Cladding 1x8</span>
+          <h2>Our most-installed panel</h2>
+          <p class="tier-copy">Wide-plank wood texture with zero sanding, staining, or sealing, ever.</p>
+          <ul class="tier-specs">
+            <li>Fire class Bfl-s1 (EN 13501-1)</li>
+            <li>Screw-edge withdrawal up to 4,139N (Intertek tested)</li>
+            <li>16 ft panels, WPC composite core (60/35/5)</li>
+          </ul>
+          <p class="tier-finish-label">Finish: <b class="finish-name">Royal Teak</b></p>
+          <div class="swatches">
+            <button class="swatch active" data-img="assets/img/cladding/prestige-royal-teak.jpeg" data-label="Royal Teak" aria-label="Royal Teak"><img src="assets/img/cladding/prestige-royal-teak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-mineral-black.jpeg" data-label="Mineral Black" aria-label="Mineral Black"><img src="assets/img/cladding/prestige-mineral-black.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-charcoal.jpeg" data-label="Charcoal" aria-label="Charcoal"><img src="assets/img/cladding/prestige-charcoal.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-white-oak.jpeg" data-label="White Oak" aria-label="White Oak"><img src="assets/img/cladding/prestige-white-oak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-northern-walnut.jpeg" data-label="Northern Walnut" aria-label="Northern Walnut"><img src="assets/img/cladding/prestige-northern-walnut.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-french-oak.jpeg" data-label="French Oak" aria-label="French Oak"><img src="assets/img/cladding/prestige-french-oak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-ashwood.jpeg" data-label="Ashwood" aria-label="Ashwood"><img src="assets/img/cladding/prestige-ashwood.jpeg" alt=""></button>
+          </div>
+          <a href="tel:+15550102026" class="btn btn-primary">
+            <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+            Call for Pricing
+          </a>
+        </div>
+      </div>
+
       <div class="stat-strip">
+        <div class="stat"><b>No Upkeep</b><span>No sanding, staining, or sealing</span></div>
         <div class="stat"><b>Up to 25 YR</b><span>Residential materials warranty*</span></div>
-        <div class="stat"><b>R10</b><span>Slip resistance, Prestige decking</span></div>
-        <div class="stat"><b>9-Beaufort</b><span>Wind-rated fencing system, Prestige</span></div>
-        <div class="stat"><b>60/35/5</b><span>Wood-fiber composite core</span></div>
+        <div class="stat"><b>In Stock</b><span>Ready for pickup or install</span></div>
+        <div class="stat"><b>Trade Pricing</b><span>Available for contractors</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="why">
+<section class="section" id="audience">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow reveal">Built For Two Kinds Of Builders</p>
+      <h2 class="reveal">Better decks for homeowners. A supplier contractors can count on.</h2>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card reveal">
+        <span class="aud-tag">For Homeowners</span>
+        <h3>Durability without the upkeep</h3>
+        <ul class="audience-points">
+          <li>Outlasts wood without sanding, staining, or sealing</li>
+          <li>Priced below premium composite brands</li>
+          <li>Real installed photography, not renders</li>
+          <li>Backed by a materials warranty, up to 25 years residential</li>
+        </ul>
+        <a href="tel:+15550102026" class="btn btn-primary">
+          <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+          Call for Pricing
+        </a>
+      </div>
+      <div class="audience-card reveal">
+        <span class="aud-tag">For Contractors</span>
+        <h3>A supplier that keeps your schedule</h3>
+        <ul class="audience-points">
+          <li>In-stock availability, no waiting on backorders</li>
+          <li>Trade and bulk pricing on decking, cladding, and fencing</li>
+          <li>A real specialist on the phone, not a lead queue</li>
+          <li>Matched profiles across product lines mean fewer callbacks</li>
+        </ul>
+        <a href="tel:+15550102026" class="btn btn-primary">
+          <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+          Call for Trade Pricing
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="call-banner">
+  <div class="wrap">
+    <p class="eyebrow">Talk To A Specialist</p>
+    <h2>Get pricing in one phone call, not a week of email.</h2>
+    <p>Homeowners and contractors both get straight answers on tier, finish, and price. No lead form, no wait.</p>
+    <a href="tel:+15550102026" class="btn btn-primary">
+      <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      Speak to a Rep Now — (555) 010-2026
+    </a>
+  </div>
+</div>
+
+<section class="section tint" id="cladding">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow reveal">Why Deckotech</p>
-      <h2 class="reveal">Material decisions you won't have to explain later</h2>
+      <p class="eyebrow reveal">Best Seller</p>
+      <h2 class="reveal">Prestige Grid Cladding 1x8</h2>
+      <p class="lede reveal">Our most-installed panel: wide-plank texture, zero upkeep, and the same WPC composite core as the rest of the Prestige line.</p>
     </div>
-    <div class="why-strip">
-      <div class="why-item reveal">
-        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5c6 8.5 10.5 15 10.5 20.3a10.5 10.5 0 0 1-21 0C9.5 20 14 13.5 20 5z"/><line x1="6.5" y1="34" x2="33.5" y2="7"/></svg></div>
-        <h3>Low-maintenance</h3>
-        <p>No sanding, staining, or sealing. Resists rot, splintering, and warping season after season.</p>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6.5"/><line x1="20" y1="1" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="39"/><line x1="1" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="39" y2="20"/></svg></div>
-        <h3>Engineered &amp; validated</h3>
-        <p>Third-party tested by Intertek, with documented flexural strength, slip resistance, and wind data behind every system.</p>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="13" rx="1.5"/><rect x="23" y="4" width="13" height="13" rx="1.5"/><rect x="4" y="23" width="13" height="13" rx="1.5"/><rect x="23" y="23" width="13" height="13" rx="1.5"/></svg></div>
-        <h3>Matched systems</h3>
-        <p>Decking and fencing profiles are designed to match, with standardized hardware, so your crew never improvises on site.</p>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l13 4.5v10c0 9.5-5.6 15.2-13 17.5C12.6 33.7 7 28 7 18.5v-10L20 4z"/><path d="M13.5 20l4.2 4.2L27 14.5"/></svg></div>
-        <h3>Backed by a warranty</h3>
-        <p>Structural coverage of up to 25 years residential / 15 years commercial, prorated, materials-only. Full terms below.</p>
+    <div class="tier-grid one-up">
+      <div class="tier-card reveal" data-tier="cladding-full">
+        <div class="tier-media">
+          <span class="tier-badge featured">Best Seller</span>
+          <img src="assets/img/cladding/prestige-royal-teak.jpeg" alt="Prestige Grid Cladding 1x8, royal teak finish, full detail">
+        </div>
+        <div class="tier-body">
+          <span class="tier-app">Prestige Grid Cladding</span>
+          <h3>3 profiles, 2 trims, one finish system</h3>
+          <p class="tier-copy">Independently validated by Intertek and built to install with the same standardized hardware as our decking and fencing.</p>
+          <ul class="tier-specs">
+            <li>Fire class Bfl-s1 (EN 13501-1)</li>
+            <li>Screw-edge withdrawal up to 4,139N (Intertek tested)</li>
+            <li>16 ft panel length, 3 profiles + 2 trims</li>
+            <li>WPC core: 60% natural fiber / 35% recycled PE / 5% additive</li>
+          </ul>
+          <p class="tier-finish-label">Finish: <b class="finish-name">Royal Teak</b></p>
+          <div class="swatches">
+            <button class="swatch active" data-img="assets/img/cladding/prestige-royal-teak.jpeg" data-label="Royal Teak" aria-label="Royal Teak"><img src="assets/img/cladding/prestige-royal-teak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-mineral-black.jpeg" data-label="Mineral Black" aria-label="Mineral Black"><img src="assets/img/cladding/prestige-mineral-black.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-charcoal.jpeg" data-label="Charcoal" aria-label="Charcoal"><img src="assets/img/cladding/prestige-charcoal.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-white-oak.jpeg" data-label="White Oak" aria-label="White Oak"><img src="assets/img/cladding/prestige-white-oak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-northern-walnut.jpeg" data-label="Northern Walnut" aria-label="Northern Walnut"><img src="assets/img/cladding/prestige-northern-walnut.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-french-oak.jpeg" data-label="French Oak" aria-label="French Oak"><img src="assets/img/cladding/prestige-french-oak.jpeg" alt=""></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-ashwood.jpeg" data-label="Ashwood" aria-label="Ashwood"><img src="assets/img/cladding/prestige-ashwood.jpeg" alt=""></button>
+          </div>
+          <a href="tel:+15550102026" class="btn btn-primary">
+            <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+            Call for Pricing on Grid Cladding
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section tint" id="decking">
+<section class="section" id="decking">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal">Decking</p>
@@ -459,7 +618,7 @@
       <div class="tier-card reveal" data-tier="terra-decking">
         <div class="tier-media">
           <span class="tier-badge">Entry Tier</span>
-          <img src="assets/img/decking/terra-natural-teak.png" alt="Terra composite decking, natural teak finish">
+          <img src="assets/img/decking/terra-natural-teak.jpg" alt="Terra composite decking, natural teak finish">
         </div>
         <div class="tier-body">
           <span class="tier-app">Terra Decking</span>
@@ -472,19 +631,18 @@
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Natural Teak</b></p>
           <div class="swatches">
-            <button class="swatch active" data-img="assets/img/decking/terra-natural-teak.png" data-label="Natural Teak" aria-label="Natural Teak"><img src="assets/img/decking/terra-natural-teak.png" alt=""></button>
+            <button class="swatch active" data-img="assets/img/decking/terra-natural-teak.jpg" data-label="Natural Teak" aria-label="Natural Teak"><img src="assets/img/decking/terra-natural-teak.jpg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/terra-honey-oak.jpeg" data-label="Honey Oak" aria-label="Honey Oak"><img src="assets/img/decking/terra-honey-oak.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/terra-stonecrest.jpeg" data-label="Stonecrest" aria-label="Stonecrest"><img src="assets/img/decking/terra-stonecrest.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/terra-glacial-gray.jpeg" data-label="Glacial Gray" aria-label="Glacial Gray"><img src="assets/img/decking/terra-glacial-gray.jpeg" alt=""></button>
           </div>
-          <a href="#quote" class="btn btn-ghost-dark" data-quote-tier="Terra Decking">Get a Quote for Terra →</a>
         </div>
       </div>
 
       <div class="tier-card reveal" data-tier="terra-essence-decking">
         <div class="tier-media">
           <span class="tier-badge">Premium Tier</span>
-          <img src="assets/img/decking/terra-essence-antique.png" alt="Terra Essence composite decking, antique finish">
+          <img src="assets/img/decking/terra-essence-antique.jpg" alt="Terra Essence composite decking, antique finish">
         </div>
         <div class="tier-body">
           <span class="tier-app">Terra Essence Decking</span>
@@ -497,12 +655,11 @@
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Antique</b></p>
           <div class="swatches">
-            <button class="swatch active" data-img="assets/img/decking/terra-essence-antique.png" data-label="Antique" aria-label="Antique"><img src="assets/img/decking/terra-essence-antique.png" alt=""></button>
+            <button class="swatch active" data-img="assets/img/decking/terra-essence-antique.jpg" data-label="Antique" aria-label="Antique"><img src="assets/img/decking/terra-essence-antique.jpg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/terra-essence-espresso.jpeg" data-label="Espresso" aria-label="Espresso"><img src="assets/img/decking/terra-essence-espresso.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/terra-essence-hazelnut.jpeg" data-label="Hazelnut" aria-label="Hazelnut"><img src="assets/img/decking/terra-essence-hazelnut.jpeg" alt=""></button>
-            <button class="swatch" data-img="assets/img/decking/terra-essence-stonecrest.png" data-label="Stonecrest Gray" aria-label="Stonecrest Gray"><img src="assets/img/decking/terra-essence-stonecrest.png" alt=""></button>
+            <button class="swatch" data-img="assets/img/decking/terra-essence-stonecrest.jpg" data-label="Stonecrest Gray" aria-label="Stonecrest Gray"><img src="assets/img/decking/terra-essence-stonecrest.jpg" alt=""></button>
           </div>
-          <a href="#quote" class="btn btn-ghost-dark" data-quote-tier="Terra Essence Decking">Get a Quote for Terra Essence →</a>
         </div>
       </div>
 
@@ -526,27 +683,18 @@
             <button class="swatch" data-img="assets/img/decking/prestige-silver-gray.jpeg" data-label="Silver Gray" aria-label="Silver Gray"><img src="assets/img/decking/prestige-silver-gray.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/decking/prestige-white-oak.jpeg" data-label="White Oak" aria-label="White Oak"><img src="assets/img/decking/prestige-white-oak.jpeg" alt=""></button>
           </div>
-          <a href="#quote" class="btn btn-primary" data-quote-tier="Prestige Decking">Get a Quote for Prestige →</a>
         </div>
       </div>
     </div>
 
-    <div class="compare-wrap reveal" style="margin-top:3rem;">
-      <table class="compare">
-        <thead>
-          <tr><th>Decking tier</th><th>Best for</th><th>Key spec</th><th>Board length</th></tr>
-        </thead>
-        <tbody>
-          <tr><th><span class="tier-pill">Terra</span></th><td>Budget-conscious, everyday decks</td><td>Flexural strength 29.6 MPa</td><td>Up to 16 ft</td></tr>
-          <tr><th><span class="tier-pill">Terra Essence</span></th><td>Fire-rated, slip-tested surfaces</td><td>Fire class Bfl-s1 · Slip class DS</td><td>16 ft</td></tr>
-          <tr><th><span class="tier-pill">Prestige</span></th><td>Pools, high-traffic, luxury builds</td><td>Slip resistance R10 (DIN 51130)</td><td>16 ft</td></tr>
-        </tbody>
-      </table>
+    <div class="section-cta-line">
+      <span>Call <strong>(555) 010-2026</strong> for pricing on any Terra, Terra Essence, or Prestige decking collection.</span>
+      <a href="tel:+15550102026" class="btn btn-ghost-dark btn-sm">Call for Decking Pricing</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="fencing">
+<section class="section tint" id="fencing">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal">Fencing &amp; Gates</p>
@@ -574,7 +722,6 @@
             <button class="swatch active" data-img="assets/img/fencing/terra-silent-haven-honey-oak.jpeg" data-label="Honey Oak" aria-label="Honey Oak"><img src="assets/img/fencing/terra-silent-haven-honey-oak.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/fencing/terra-silent-haven-natural-teak.jpeg" data-label="Natural Teak" aria-label="Natural Teak"><img src="assets/img/fencing/terra-silent-haven-natural-teak.jpeg" alt=""></button>
           </div>
-          <a href="#quote" class="btn btn-ghost-dark" data-quote-tier="Terra Fencing">Get a Quote for Terra Fencing →</a>
         </div>
       </div>
 
@@ -599,27 +746,70 @@
             <button class="swatch" data-img="assets/img/fencing/prestige-grid-strong-royal-teak.jpeg" data-label="Grid Strong · Royal Teak" aria-label="Grid Strong Royal Teak"><img src="assets/img/fencing/prestige-grid-strong-royal-teak.jpeg" alt=""></button>
             <button class="swatch" data-img="assets/img/fencing/prestige-grid-strong-ebony.jpeg" data-label="Grid Strong · Ebony" aria-label="Grid Strong Ebony"><img src="assets/img/fencing/prestige-grid-strong-ebony.jpeg" alt=""></button>
           </div>
-          <a href="#quote" class="btn btn-primary" data-quote-tier="Prestige Fencing &amp; Gates">Get a Quote for Prestige Fencing →</a>
         </div>
       </div>
+    </div>
+
+    <div class="section-cta-line">
+      <span>Call <strong>(555) 010-2026</strong> for pricing on Terra or Prestige fencing &amp; gates.</span>
+      <a href="tel:+15550102026" class="btn btn-ghost-dark btn-sm">Call for Fencing Pricing</a>
     </div>
   </div>
 </section>
 
-<section class="section tint" id="gallery">
+<section class="section" id="why">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow reveal">In the field</p>
-      <h2 class="reveal">Real decking and fencing installs</h2>
+      <p class="eyebrow reveal">Why Builders And Homeowners Call Us</p>
+      <h2 class="reveal">The proof, not just the pitch</h2>
+    </div>
+    <div class="why-strip">
+      <div class="why-item reveal">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5c6 8.5 10.5 15 10.5 20.3a10.5 10.5 0 0 1-21 0C9.5 20 14 13.5 20 5z"/><line x1="6.5" y1="34" x2="33.5" y2="7"/></svg></div>
+        <h3>Low-maintenance</h3>
+        <p>No sanding, staining, or sealing. Resists rot, splintering, and warping season after season.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6.5"/><line x1="20" y1="1" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="39"/><line x1="1" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="39" y2="20"/></svg></div>
+        <h3>Engineered &amp; validated</h3>
+        <p>Third-party tested by Intertek, with documented flexural strength, slip resistance, and wind data behind every system.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="13" rx="1.5"/><rect x="23" y="4" width="13" height="13" rx="1.5"/><rect x="4" y="23" width="13" height="13" rx="1.5"/><rect x="23" y="23" width="13" height="13" rx="1.5"/></svg></div>
+        <h3>Matched systems</h3>
+        <p>Decking, cladding, and fencing profiles are designed to match, with standardized hardware, so your crew never improvises on site.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l13 4.5v10c0 9.5-5.6 15.2-13 17.5C12.6 33.7 7 28 7 18.5v-10L20 4z"/><path d="M13.5 20l4.2 4.2L27 14.5"/></svg></div>
+        <h3>Backed by a warranty</h3>
+        <p>Structural coverage of up to 25 years residential / 15 years commercial, prorated, materials-only. Full terms below.</p>
+      </div>
+    </div>
+
+    <div class="section-head gallery-lede">
+      <p class="eyebrow reveal">In The Field</p>
+      <h2 class="reveal">See it installed</h2>
     </div>
     <div class="gallery-grid">
       <div class="g-item wide reveal"><img src="assets/img/gallery/01-prestige-decking.jpeg" alt="Prestige decking, royal teak"><div class="g-cap"><span>PRESTIGE · DECKING</span></div></div>
-      <div class="g-item reveal"><img src="assets/img/gallery/02-terra-essence-decking.png" alt="Terra Essence decking, antique"><div class="g-cap"><span>TERRA ESSENCE · DECKING</span></div></div>
+      <div class="g-item reveal"><img src="assets/img/gallery/02-terra-essence-decking.jpg" alt="Terra Essence decking, antique"><div class="g-cap"><span>TERRA ESSENCE · DECKING</span></div></div>
       <div class="g-item reveal"><img src="assets/img/gallery/03-prestige-fencing.jpeg" alt="Prestige Smooth Shield fencing"><div class="g-cap"><span>PRESTIGE · FENCING</span></div></div>
       <div class="g-item reveal"><img src="assets/img/gallery/04-terra-fencing.jpeg" alt="Terra Silent Haven fencing"><div class="g-cap"><span>TERRA · FENCING</span></div></div>
     </div>
   </div>
 </section>
+
+<div class="call-banner">
+  <div class="wrap">
+    <p class="eyebrow">Ready When You Are</p>
+    <h2>Get your price today.</h2>
+    <p>No pressure. Just straight answers on decking, cladding, and fencing for your project.</p>
+    <a href="tel:+15550102026" class="btn btn-primary">
+      <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      Call for Pricing — (555) 010-2026
+    </a>
+  </div>
+</div>
 
 <section class="section" id="warranty">
   <div class="wrap">
@@ -654,47 +844,48 @@
     </div>
     <div class="faq-list">
       <div class="faq-item open reveal">
-        <button class="faq-q"><span>How is composite decking different from wood?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>Deckotech composite boards use a wood-fiber and recycled-plastic core, so they resist splintering, rot, and warping the way natural wood doesn't. There's no annual sanding, staining, or sealing required.</p></div>
+        <button class="faq-q"><span>Is Brazilian Lumber an authorized Deckotech dealer?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. Brazilian Lumber is an authorized Deckotech dealer, so every board, panel, and fencing component you get through us is genuine Deckotech material, not a substitute.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>How is composite decking, cladding, and fencing different from wood?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Deckotech composite boards and panels use a wood-fiber and recycled-plastic core, so they resist splintering, rot, and warping the way natural wood doesn't. There's no annual sanding, staining, or sealing required.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q"><span>What's the difference between Terra, Terra Essence, and Prestige?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>All three share the same wood-fiber composite core. Terra is the entry point. Terra Essence adds a fire-rated, slip-tested surface. Prestige is our top tier, independently validated by Intertek with the widest finish range and, for fencing, a full wind-tested aluminum hardware system.</p></div>
+        <div class="faq-a"><p>All three share the same wood-fiber composite core. Terra is the entry point. Terra Essence adds a fire-rated, slip-tested surface. Prestige is our top tier, independently validated by Intertek, including the Prestige Grid Cladding 1x8, our best-selling panel.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q"><span>How much maintenance does Deckotech decking and fencing need?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>Routine cleaning is enough for most projects. Composite boards don't need sanding, staining, or sealing. For stain resistance, we recommend cleaning up spills within 7 days per warranty terms.</p></div>
+        <button class="faq-q"><span>Do you offer pricing for contractors or bulk orders?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. Contractors get trade and bulk pricing plus priority availability so job-site timelines don't slip. Call and ask for trade pricing.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q"><span>What warranty comes with Deckotech decking and fencing?</span><span class="plus"></span></button>
+        <button class="faq-q"><span>How much maintenance does Deckotech material need?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Routine cleaning is enough for most projects. Composite boards and panels don't need sanding, staining, or sealing. For stain resistance, we recommend cleaning up spills within 7 days per warranty terms.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q"><span>What warranty comes with Deckotech products?</span><span class="plus"></span></button>
         <div class="faq-a"><p>Terra, Terra Essence, and Prestige are covered by our Composite/WPC Limited Warranty: up to 25 years residential / 15 years commercial on structural defects, prorated, materials only. Full terms are in the downloadable PDF above.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q"><span>Can I install Deckotech decking and fencing myself, or do I need a pro?</span><span class="plus"></span></button>
+        <button class="faq-q"><span>Can I install it myself, or do I need a pro?</span><span class="plus"></span></button>
         <div class="faq-a"><p>Both are possible. Our profiles and hardware are standardized specifically to avoid on-site improvisation, which makes DIY installs realistic, but many homeowners still choose a pro for fencing runs with aluminum hardware. We'll point you to install guidance either way.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q"><span>How do I get pricing for my project?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>Pricing depends on tier, finish, and the size of your deck or fence run. Fill out the quote form below with your project basics and a specialist will follow up with pricing, usually within one business day.</p></div>
+        <div class="faq-a"><p>The fastest way is to call (555) 010-2026 — a specialist can quote decking, cladding, or fencing on the spot. Prefer not to call? Request a free sample below and we'll follow up.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section quote" id="quote">
+<section class="section sample" id="sample">
   <div class="wrap">
-    <div class="quote-grid">
-      <div class="quote-info">
-        <p class="eyebrow reveal">Let's build</p>
-        <h2 class="reveal">Get a free quote on your decking or fencing project</h2>
-        <p class="reveal" style="margin-top:1rem;">Tell us the basics and a Deckotech specialist will help you pick the right tier, finish, and quantity, no pressure, no obligation.</p>
-        <ul class="quote-reasons reveal">
-          <li>Free, no-obligation quote</li>
-          <li>A specialist typically responds within one business day</li>
-          <li>Straight answers on tiers, specs, and warranty terms</li>
-        </ul>
-      </div>
-      <form class="quote-form reveal" id="quoteForm">
+    <div class="sample-inner">
+      <p class="eyebrow reveal">Prefer Not To Call?</p>
+      <h2 class="reveal">Request a free material sample</h2>
+      <p class="reveal">See the color and texture in person before you commit. Leave your info and we'll get a sample to you, or follow up by phone if you'd rather talk.</p>
+      <form class="sample-form reveal" id="sampleForm">
         <div class="field-wrap" style="display:contents;">
           <div class="form-row">
             <div>
@@ -708,42 +899,27 @@
           </div>
           <div class="form-row">
             <div>
-              <label for="fphone">Phone</label>
+              <label for="fphone">Phone (optional)</label>
               <input type="tel" id="fphone" name="fphone" placeholder="(555) 000-0000">
             </div>
             <div>
-              <label for="fzip">Project zip / city</label>
-              <input type="text" id="fzip" name="fzip" placeholder="Miami, FL">
-            </div>
-          </div>
-          <div class="form-row">
-            <div>
-              <label for="fproject">Project type</label>
-              <select id="fproject" name="fproject">
+              <label for="fproduct">Interested in</label>
+              <select id="fproduct" name="fproduct">
+                <option>Prestige Grid Cladding 1x8</option>
                 <option>Decking</option>
                 <option>Fencing &amp; Gates</option>
-                <option>Both decking and fencing</option>
                 <option>Not sure yet</option>
-              </select>
-            </div>
-            <div>
-              <label for="ftimeline">Timeline</label>
-              <select id="ftimeline" name="ftimeline">
-                <option>As soon as possible</option>
-                <option>1–3 months</option>
-                <option>3–6 months</option>
-                <option>Just researching</option>
               </select>
             </div>
           </div>
           <div>
-            <label for="fmessage">Project details</label>
-            <textarea id="fmessage" name="fmessage" placeholder="Approximate size, tier or finish you're considering, and anything else we should know."></textarea>
+            <label for="faddress">Mailing address</label>
+            <input type="text" id="faddress" name="faddress" placeholder="Street, city, state, zip">
           </div>
-          <button type="submit" class="btn btn-primary">Get My Free Quote</button>
-          <p class="form-note">A Deckotech specialist typically responds within one business day.</p>
+          <button type="submit" class="btn btn-ghost-dark">Request My Sample</button>
+          <p class="form-note">Or skip the wait — call (555) 010-2026 for pricing now.</p>
         </div>
-        <div class="form-success" id="formSuccess">Thanks! A Deckotech specialist will be in touch shortly.</div>
+        <div class="form-success" id="formSuccess">Thanks! We'll get a sample out to you shortly. Prefer to talk now? Call (555) 010-2026.</div>
       </form>
     </div>
   </div>
@@ -754,18 +930,24 @@
     <div class="footer-row">
       <div class="footer-logo"><img src="assets/logo/logo-type.svg" alt="Deckotech"></div>
       <nav class="footer-links">
+        <a href="#cladding">Cladding</a>
         <a href="#decking">Decking</a>
         <a href="#fencing">Fencing</a>
         <a href="#warranty">Warranty</a>
-        <a href="#quote">Get a Quote</a>
+        <a href="tel:+15550102026" class="footer-call">Call (555) 010-2026</a>
       </nav>
-      <span>© 2026 Deckotech.</span>
+      <span>© 2026 Brazilian Lumber Company.</span>
     </div>
-    <p class="footer-legal">Warranty terms summarized above are for guidance only. Structural coverage is up to 25 years residential / 15 years commercial on the Composite/WPC line, prorated, materials-only; see the full warranty document for governing terms, exclusions, and claim procedures.</p>
+    <p class="footer-legal">Brazilian Lumber Company is an authorized Deckotech dealer. Warranty terms summarized above are for guidance only. Structural coverage is up to 25 years residential / 15 years commercial on the Composite/WPC line, prorated, materials-only; see the full warranty document for governing terms, exclusions, and claim procedures.</p>
   </div>
 </footer>
 
-<div class="mobile-cta"><a href="#quote" class="btn btn-primary btn-block">Get a Quote</a></div>
+<div class="mobile-cta">
+  <a href="tel:+15550102026" class="btn btn-primary btn-block">
+    <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+    Call (555) 010-2026
+  </a>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
@@ -819,9 +1001,9 @@
   }, { rootMargin:'-45% 0px -50% 0px' });
   sections.forEach(s => spy.observe(s));
 
-  // Swatch color switching
-  document.querySelectorAll('.tier-card').forEach(card => {
-    const mainImg = card.querySelector('.tier-media img');
+  // Swatch color switching (hero spotlight + featured cladding + decking/fencing tier cards)
+  document.querySelectorAll('.tier-card, .spotlight').forEach(card => {
+    const mainImg = card.querySelector('.tier-media img, .spotlight-media img');
     const finishName = card.querySelector('.finish-name');
     card.querySelectorAll('.swatch').forEach(sw => {
       sw.addEventListener('click', () => {
@@ -835,22 +1017,6 @@
         }, 150);
         if (finishName) finishName.textContent = sw.dataset.label;
       });
-    });
-  });
-
-  // Prefill quote form project type from "Get a Quote for X" buttons
-  document.querySelectorAll('[data-quote-tier]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tier = btn.dataset.quoteTier;
-      const projectSelect = document.getElementById('fproject');
-      const message = document.getElementById('fmessage');
-      if (message && !message.value) {
-        message.value = 'Interested in: ' + tier;
-      }
-      if (projectSelect) {
-        if (/decking/i.test(tier) && !/fencing/i.test(tier)) projectSelect.value = 'Decking';
-        else if (/fencing/i.test(tier)) projectSelect.value = 'Fencing & Gates';
-      }
     });
   });
 
@@ -884,12 +1050,12 @@
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-  // Quote form (front-end only — wire to CRM/email service in production)
-  const quoteForm = document.getElementById('quoteForm');
+  // Sample request form (front-end only — wire to CRM/email service in production)
+  const sampleForm = document.getElementById('sampleForm');
   const formSuccess = document.getElementById('formSuccess');
-  quoteForm.addEventListener('submit', (e) => {
+  sampleForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    quoteForm.classList.add('submitted');
+    sampleForm.classList.add('submitted');
     formSuccess.classList.add('show');
   });
 </script>
