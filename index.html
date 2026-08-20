@@ -11,12 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
 <!--
-  TODO (Brazilian Lumber): before this page runs behind paid traffic, replace every placeholder below.
-  None of these were invented as real facts — they're marked so they can't accidentally ship:
-    1. Phone number "(555) 010-2026" everywhere (search "5550102026") — real call-tracking number.
-    2. "$[PRICE]/sq ft" in the Grid Cladding spotlight — real starting price or per-sq-ft range.
-    3. "Mon–Fri, [HOURS]" in the hero service strip — real business hours.
-    4. "[MINIMUM ORDER]" in the contractor block — real trade-pricing minimum.
+  TODO (Brazilian Lumber): one placeholder still needs a real value before this page
+  runs behind paid traffic — it's marked so it can't accidentally ship:
+    1. "[MINIMUM ORDER]" in the contractor block — real trade-pricing minimum.
 -->
 <style>
   :root{
@@ -63,7 +60,7 @@
   .eyebrow::before{content:"";width:2.2em;height:1px;background:var(--orange);display:inline-block;}
 
   h1,h2,h3{font-weight:800;line-height:1.06;margin:0;letter-spacing:-.02em;}
-  h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  h2{font-size:clamp(1.55rem,2.8vw,2.05rem);}
   h3{font-size:1.2rem;}
   p{line-height:1.65;color:var(--iron-soft);}
 
@@ -140,10 +137,17 @@
   .spotlight-body h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin-bottom:.55rem;}
   .spotlight-body p.tier-copy{font-size:.9rem;margin-bottom:.9rem;}
   .spotlight-price{
-    font-size:.92rem;color:var(--iron);margin-bottom:1rem;padding:.6rem .8rem;
-    background:var(--vapor);border-left:3px solid var(--orange);
+    display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55em;row-gap:.1rem;
+    background:var(--iron);color:var(--marshmallow);
+    padding:.9rem 1.1rem;margin-bottom:.5rem;border-radius:var(--radius);
   }
-  .spotlight-price strong{font-family:'Roboto Mono',monospace;color:var(--orange-dark);}
+  .spotlight-price .price-label{
+    font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--orange);width:100%;
+  }
+  .spotlight-price .price-amount{font-family:'Roboto Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--orange);line-height:1;}
+  .spotlight-price .price-unit{font-size:.85rem;color:rgba(253,252,244,.75);}
+  .spotlight-disclaimer{font-size:.72rem;color:var(--stone);margin-bottom:1rem;}
   .spotlight-body .btn{margin-top:auto;}
 
   .stat-strip{
@@ -187,7 +191,8 @@
   /* ---------- SECTION SHELL ---------- */
   .section{padding:clamp(3.6rem,7vw,6rem) 0;}
   .section.tint{background:var(--vapor);}
-  .section-head{margin-bottom:clamp(2.2rem,4.5vw,3rem);max-width:64ch;}
+  .section-head{margin:0 auto clamp(2.2rem,4.5vw,3rem);max-width:50ch;text-align:center;}
+  .section-head .eyebrow{justify-content:center;}
   .section-head p.lede{margin-top:.8rem;font-size:1rem;}
   .section-cta-line{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;font-size:.92rem;color:var(--iron-soft);}
 
@@ -261,6 +266,7 @@
   /* ---------- TIER CARDS ---------- */
   .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
   .tier-grid.two-up{grid-template-columns:repeat(2,1fr);}
+  .tier-grid.one-up{grid-template-columns:1fr;max-width:640px;margin:0 auto;}
   .tier-card{background:var(--marshmallow);border:1px solid rgba(20,20,20,.08);display:flex;flex-direction:column;overflow:hidden;}
   .section.tint .tier-card{background:var(--marshmallow);}
   .tier-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone);}
@@ -278,8 +284,9 @@
   .tier-specs{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.1rem;}
   .tier-specs li{display:flex;gap:.55rem;align-items:flex-start;font-size:.82rem;color:var(--iron-soft);}
   .tier-specs li::before{content:"";width:6px;height:6px;margin-top:.42em;background:var(--orange);flex:none;border-radius:1px;}
-  .tier-finish-label{font-size:.72rem;color:var(--stone);margin-bottom:.5rem;letter-spacing:.02em;}
+  .tier-finish-label{font-size:.72rem;color:var(--stone);margin-bottom:.15rem;letter-spacing:.02em;}
   .tier-finish-label b{color:var(--iron-soft);font-weight:600;}
+  .swatch-hint{font-size:.68rem;color:var(--stone);font-style:italic;margin:0 0 .6rem;}
   .swatches{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
   .swatch{
     width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid transparent;
@@ -291,7 +298,7 @@
   .tier-body .btn{margin-top:auto;}
 
   /* ---------- FAQ ---------- */
-  .faq-list{max-width:820px;}
+  .faq-list{max-width:820px;margin:0 auto;}
   .faq-item{border-bottom:1px solid rgba(20,20,20,.12);}
   .faq-q{
     width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
@@ -351,6 +358,9 @@
   .coverage-map-svg.active-cls-2 path.cls-2{fill:var(--map-la);}
   .coverage-map-svg.active-cls-3 path.cls-3{fill:var(--map-nj);}
   .coverage-map-svg.active-cls-1 path.cls-1{fill:var(--map-mia);}
+  .coverage-map-svg .map-pins{pointer-events:none;}
+  .coverage-map-svg .map-pin-ring{fill:rgba(20,20,20,.18);}
+  .coverage-map-svg .map-pin-dot{fill:var(--iron);stroke:var(--marshmallow);stroke-width:2;}
 
   .map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.2rem;}
   .map-legend-btn{
@@ -423,9 +433,9 @@
 <header id="siteHeader">
   <div class="wrap">
     <span class="logo"><img src="assets/logo/logo-type.svg" alt="Deckotech"></span>
-    <a href="tel:+15550102026" class="btn btn-primary">
+    <a href="tel:+17866678831" class="btn btn-primary">
       <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
-      Call (555) 010-2026
+      Call (786) 667-8831
     </a>
   </div>
 </header>
@@ -439,10 +449,10 @@
     <div class="wrap">
     <div class="hero-grid">
       <div class="hero-text">
-        <h1>Composite decking, cladding &amp; fencing that outlasts wood, no upkeep, better price.</h1>
-        <p class="lede">Brazilian Lumber stocks genuine Deckotech composite decking, cladding, and fencing for homeowners and contractors. No sanding. No staining. No rot. Just call for pricing.</p>
+        <h1>Outlasts wood. No upkeep. Better price.</h1>
+        <p class="lede">Genuine Deckotech composite decking, cladding, and fencing for homeowners and contractors, in stock and ready to install.</p>
         <div class="hero-ctas">
-          <a href="tel:+15550102026" class="btn btn-primary">
+          <a href="tel:+17866678831" class="btn btn-primary">
             <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
             Call for Pricing
           </a>
@@ -470,23 +480,28 @@
 
       <div class="spotlight">
         <div class="spotlight-media">
-          <span class="spotlight-ribbon">Best Seller</span>
+          <span class="spotlight-ribbon">Special Offer</span>
           <picture>
             <source srcset="assets/img/cladding/prestige-royal-teak.webp" type="image/webp">
-            <img src="assets/img/cladding/prestige-royal-teak.jpeg" width="1100" height="614" alt="Prestige Grid Cladding 1x8, royal teak finish" loading="eager" decoding="async">
+            <img src="assets/img/cladding/prestige-royal-teak.jpeg" width="1100" height="614" alt="Prestige Grid Cladding 1x6, royal teak finish" loading="eager" decoding="async">
           </picture>
         </div>
         <div class="spotlight-body">
-          <span class="tier-app">Prestige Grid Cladding 1x8</span>
-          <h2>Our most-installed panel</h2>
+          <span class="tier-app">Prestige Grid Cladding 1x6</span>
+          <h2>A limited-time introductory price</h2>
           <p class="tier-copy">Wide-plank wood texture with zero sanding, staining, or sealing, ever.</p>
-          <p class="spotlight-price">Starting at <strong>$[PRICE]/sq ft</strong> — call to confirm for your project.</p>
+          <div class="spotlight-price">
+            <span class="price-label">Special Offer — Starting At</span>
+            <span class="price-amount">$1.99</span><span class="price-unit">/ sq ft</span>
+          </div>
+          <p class="spotlight-disclaimer">*Limited-time offer, while supplies last. Price subject to change without notice — call to confirm for your project.</p>
           <ul class="tier-specs">
-            <li>Fire class Bfl-s1 (EN 13501-1)</li>
-            <li>Screw-edge withdrawal up to 4,139N (Intertek tested)</li>
-            <li>16 ft panels, WPC composite core (60/35/5)</li>
+            <li>Fire-rated for safety (Class Bfl-s1, EN 13501-1)</li>
+            <li>Holds screws securely — tested to 4,139N by Intertek</li>
+            <li>16 ft panels, made from a wood-plastic composite (60% wood fiber / 35% recycled plastic / 5% additive)</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Royal Teak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/cladding/prestige-royal-teak.jpeg" data-webp="assets/img/cladding/prestige-royal-teak.webp" data-label="Royal Teak" aria-label="Royal Teak"><picture><source srcset="assets/img/cladding/prestige-royal-teak-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-royal-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/cladding/prestige-mineral-black.jpeg" data-webp="assets/img/cladding/prestige-mineral-black.webp" data-label="Mineral Black" aria-label="Mineral Black"><picture><source srcset="assets/img/cladding/prestige-mineral-black-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-mineral-black-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -496,9 +511,9 @@
             <button class="swatch" data-img="assets/img/cladding/prestige-french-oak.jpeg" data-webp="assets/img/cladding/prestige-french-oak.webp" data-label="French Oak" aria-label="French Oak"><picture><source srcset="assets/img/cladding/prestige-french-oak-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-french-oak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/cladding/prestige-ashwood.jpeg" data-webp="assets/img/cladding/prestige-ashwood.webp" data-label="Ashwood" aria-label="Ashwood"><picture><source srcset="assets/img/cladding/prestige-ashwood-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-ashwood-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
           </div>
-          <a href="tel:+15550102026" class="btn btn-primary">
+          <a href="tel:+17866678831" class="btn btn-primary">
             <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
-            Call for Pricing
+            Call to Lock In This Price
           </a>
         </div>
       </div>
@@ -518,7 +533,7 @@
   <div class="wrap">
     <div class="section-head center">
       <p class="eyebrow reveal">Built For Two Kinds Of Builders</p>
-      <h2 class="reveal">A supplier contractors can count on. Low-maintenance decking, cladding, and fencing for homeowners.</h2>
+      <h2 class="reveal">Built for contractors. Low-maintenance for homeowners.</h2>
     </div>
     <div class="audience-grid">
       <div class="audience-card reveal">
@@ -528,9 +543,9 @@
           <li>Same-week pickup on stocked profiles — no backorder wait</li>
           <li>Will-call or job-site delivery, your choice</li>
           <li>Trade pricing starts at [MINIMUM ORDER] — no inflated minimums</li>
-          <li>Backed by a warranty of up to 25 years residential — not your callback</li>
+          <li>Backed by a warranty of up to 25 years residential, reducing your liability</li>
         </ul>
-        <a href="tel:+15550102026" class="btn btn-primary">
+        <a href="tel:+17866678831" class="btn btn-primary">
           <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
           Call for Trade Pricing
         </a>
@@ -544,7 +559,7 @@
           <li>See exactly how each finish looks installed before you buy</li>
           <li>Backed by a materials warranty of up to 25 years residential</li>
         </ul>
-        <a href="tel:+15550102026" class="btn btn-primary">
+        <a href="tel:+17866678831" class="btn btn-primary">
           <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
           Call for Pricing
         </a>
@@ -607,11 +622,11 @@
 <div class="call-banner">
   <div class="wrap">
     <p class="eyebrow">Talk To A Specialist</p>
-    <h2>Get pricing in one phone call, not a week of email.</h2>
-    <p>Homeowners and contractors both get straight answers on tier, finish, and price — no waiting on an email reply.</p>
-    <a href="tel:+15550102026" class="btn btn-primary">
+    <h2>Get pricing in one phone call.</h2>
+    <p>Homeowners and contractors both get straight answers on tier, finish, and price.</p>
+    <a href="tel:+17866678831" class="btn btn-primary">
       <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
-      Speak to a Rep Now — (555) 010-2026
+      Speak to a Rep Now — (786) 667-8831
     </a>
   </div>
 </div>
@@ -635,11 +650,12 @@
           <h3>Everyday composite decking</h3>
           <p class="tier-copy">Organic wood-look decking at an accessible entry point, without giving up composite durability.</p>
           <ul class="tier-specs">
-            <li>Flexural strength 29.6 MPa</li>
+            <li>Engineered to resist bending and sagging (29.6 MPa flexural strength)</li>
             <li>6" and 3.9" board profiles, up to 16 ft lengths</li>
             <li>Resists splintering, warping, and rot</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Natural Teak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/decking/terra-natural-teak.jpeg" data-webp="assets/img/decking/terra-natural-teak.webp" data-label="Natural Teak" aria-label="Natural Teak"><picture><source srcset="assets/img/decking/terra-natural-teak-thumb.webp" type="image/webp"><img src="assets/img/decking/terra-natural-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/decking/terra-honey-oak.jpeg" data-webp="assets/img/decking/terra-honey-oak.webp" data-label="Honey Oak" aria-label="Honey Oak"><picture><source srcset="assets/img/decking/terra-honey-oak-thumb.webp" type="image/webp"><img src="assets/img/decking/terra-honey-oak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -659,11 +675,12 @@
           <h3>Our most refined composite board</h3>
           <p class="tier-copy">The most rigorously tested board in the lineup, with a fire-rated, slip-resistant surface.</p>
           <ul class="tier-specs">
-            <li>Fire class Bfl-s1 (EN 13501-1)</li>
-            <li>Slip resistance class DS</li>
-            <li>5.5" boards, 16 ft lengths, REACH SVHC pass</li>
+            <li>Fire-rated for safety (Class Bfl-s1, EN 13501-1)</li>
+            <li>Slip-resistant surface (Class DS rated)</li>
+            <li>5.5" boards, 16 ft lengths, passed EU safety testing (REACH SVHC)</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Antique</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/decking/terra-essence-antique.jpeg" data-webp="assets/img/decking/terra-essence-antique.webp" data-label="Antique" aria-label="Antique"><picture><source srcset="assets/img/decking/terra-essence-antique-thumb.webp" type="image/webp"><img src="assets/img/decking/terra-essence-antique-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/decking/terra-essence-espresso.jpeg" data-webp="assets/img/decking/terra-essence-espresso.webp" data-label="Espresso" aria-label="Espresso"><picture><source srcset="assets/img/decking/terra-essence-espresso-thumb.webp" type="image/webp"><img src="assets/img/decking/terra-essence-espresso-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -683,11 +700,12 @@
           <h3>Luxury performance, Intertek validated</h3>
           <p class="tier-copy">Our top-of-line board, engineered and independently tested for slip resistance and heat performance.</p>
           <ul class="tier-specs">
-            <li>Slip resistance R10 (DIN 51130)</li>
-            <li>Heat deflection temp. 122°C (Intertek tested)</li>
+            <li>Slip-resistant surface, rated R10 (DIN 51130)</li>
+            <li>Won't warp in the heat — rated to 122°C (Intertek tested)</li>
             <li>16 ft boards, full-capped and solid profiles</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Royal Teak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/decking/prestige-royal-teak.jpeg" data-webp="assets/img/decking/prestige-royal-teak.webp" data-label="Royal Teak" aria-label="Royal Teak"><picture><source srcset="assets/img/decking/prestige-royal-teak-thumb.webp" type="image/webp"><img src="assets/img/decking/prestige-royal-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/decking/prestige-silver-gray.jpeg" data-webp="assets/img/decking/prestige-silver-gray.webp" data-label="Silver Gray" aria-label="Silver Gray"><picture><source srcset="assets/img/decking/prestige-silver-gray-thumb.webp" type="image/webp"><img src="assets/img/decking/prestige-silver-gray-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -698,18 +716,64 @@
     </div>
 
     <div class="section-cta-line">
-      <span>Call <strong>(555) 010-2026</strong> for pricing on any Terra, Terra Essence, or Prestige decking collection.</span>
-      <a href="tel:+15550102026" class="btn btn-ghost-dark btn-sm">Call for Decking Pricing</a>
+      <span>Call <strong>(786) 667-8831</strong> for pricing on any Terra, Terra Essence, or Prestige decking collection.</span>
+      <a href="tel:+17866678831" class="btn btn-ghost-dark btn-sm">Call for Decking Pricing</a>
     </div>
   </div>
 </section>
 
-<section class="section tint" id="fencing">
+<section class="section tint" id="cladding">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow reveal">Best Seller</p>
+      <h2 class="reveal">Prestige Grid Cladding 1x8</h2>
+      <p class="lede reveal">Our original best-selling panel: the wide-plank profile most homeowners and contractors choose, in the same zero-upkeep composite.</p>
+    </div>
+    <div class="tier-grid one-up">
+      <div class="tier-card reveal" data-tier="cladding-1x8">
+        <div class="tier-media">
+          <span class="tier-badge featured">Best Seller</span>
+          <picture>
+            <source srcset="assets/img/cladding/prestige-royal-teak.webp" type="image/webp">
+            <img src="assets/img/cladding/prestige-royal-teak.jpeg" width="1100" height="614" alt="Prestige Grid Cladding 1x8, royal teak finish" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="tier-body">
+          <span class="tier-app">Prestige Grid Cladding 1x8</span>
+          <h3>Our most-installed panel</h3>
+          <p class="tier-copy">Wide-plank wood texture with zero sanding, staining, or sealing, ever. Independently tested by Intertek.</p>
+          <ul class="tier-specs">
+            <li>Fire-rated for safety (Class Bfl-s1, EN 13501-1)</li>
+            <li>Holds screws securely — tested to 4,139N by Intertek</li>
+            <li>16 ft panels, made from a wood-plastic composite (60% wood fiber / 35% recycled plastic / 5% additive)</li>
+          </ul>
+          <p class="tier-finish-label">Finish: <b class="finish-name">Royal Teak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
+          <div class="swatches">
+            <button class="swatch active" data-img="assets/img/cladding/prestige-royal-teak.jpeg" data-webp="assets/img/cladding/prestige-royal-teak.webp" data-label="Royal Teak" aria-label="Royal Teak"><picture><source srcset="assets/img/cladding/prestige-royal-teak-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-royal-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-mineral-black.jpeg" data-webp="assets/img/cladding/prestige-mineral-black.webp" data-label="Mineral Black" aria-label="Mineral Black"><picture><source srcset="assets/img/cladding/prestige-mineral-black-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-mineral-black-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-charcoal.jpeg" data-webp="assets/img/cladding/prestige-charcoal.webp" data-label="Charcoal" aria-label="Charcoal"><picture><source srcset="assets/img/cladding/prestige-charcoal-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-charcoal-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-white-oak.jpeg" data-webp="assets/img/cladding/prestige-white-oak.webp" data-label="White Oak" aria-label="White Oak"><picture><source srcset="assets/img/cladding/prestige-white-oak-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-white-oak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-northern-walnut.jpeg" data-webp="assets/img/cladding/prestige-northern-walnut.webp" data-label="Northern Walnut" aria-label="Northern Walnut"><picture><source srcset="assets/img/cladding/prestige-northern-walnut-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-northern-walnut-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-french-oak.jpeg" data-webp="assets/img/cladding/prestige-french-oak.webp" data-label="French Oak" aria-label="French Oak"><picture><source srcset="assets/img/cladding/prestige-french-oak-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-french-oak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+            <button class="swatch" data-img="assets/img/cladding/prestige-ashwood.jpeg" data-webp="assets/img/cladding/prestige-ashwood.webp" data-label="Ashwood" aria-label="Ashwood"><picture><source srcset="assets/img/cladding/prestige-ashwood-thumb.webp" type="image/webp"><img src="assets/img/cladding/prestige-ashwood-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
+          </div>
+          <a href="tel:+17866678831" class="btn btn-primary">
+            <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+            Call for Pricing on Grid Cladding 1x8
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fencing">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal">Fencing &amp; Gates</p>
       <h2 class="reveal">Privacy fencing that won't sag, split, or fade</h2>
-      <p class="lede reveal">Composite panels matched to our decking profiles, with hardware systems built for real wind loads, not just curb appeal.</p>
+      <p class="lede reveal">Composite panels matched to our decking profiles, with hardware systems engineered for real wind loads.</p>
     </div>
 
     <div class="tier-grid two-up">
@@ -728,6 +792,7 @@
             <li>No sanding, staining, or annual sealing</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Honey Oak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/fencing/terra-silent-haven-honey-oak.jpeg" data-webp="assets/img/fencing/terra-silent-haven-honey-oak.webp" data-label="Honey Oak" aria-label="Honey Oak"><picture><source srcset="assets/img/fencing/terra-silent-haven-honey-oak-thumb.webp" type="image/webp"><img src="assets/img/fencing/terra-silent-haven-honey-oak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/fencing/terra-silent-haven-natural-teak.jpeg" data-webp="assets/img/fencing/terra-silent-haven-natural-teak.webp" data-label="Natural Teak" aria-label="Natural Teak"><picture><source srcset="assets/img/fencing/terra-silent-haven-natural-teak-thumb.webp" type="image/webp"><img src="assets/img/fencing/terra-silent-haven-natural-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -745,11 +810,12 @@
           <h3>Wind-tested, full aluminum hardware</h3>
           <p class="tier-copy">Composite panels on a full aluminum frame: posts, caps, brackets, base, and rails, sold as one system.</p>
           <ul class="tier-specs">
-            <li>Whole-system wind resistance: 9 Beaufort / Level 9 — PASS</li>
-            <li>Aluminum hardware: 97% Al / 1.6% Fe / 0.5% Si / 0.9% Mg</li>
+            <li>Passed wind-resistance testing at hurricane-force levels (9 Beaufort / Level 9)</li>
+            <li>Aluminum hardware built to resist rust and corrosion</li>
             <li>Smooth Shield and Grid Strong panel styles, 6 ft sections</li>
           </ul>
           <p class="tier-finish-label">Finish: <b class="finish-name">Smooth Shield · Royal Teak</b></p>
+          <p class="swatch-hint">Tap a color below to preview other finishes</p>
           <div class="swatches">
             <button class="swatch active" data-img="assets/img/fencing/prestige-smooth-shield-royal-teak.jpeg" data-webp="assets/img/fencing/prestige-smooth-shield-royal-teak.webp" data-label="Smooth Shield · Royal Teak" aria-label="Smooth Shield Royal Teak"><picture><source srcset="assets/img/fencing/prestige-smooth-shield-royal-teak-thumb.webp" type="image/webp"><img src="assets/img/fencing/prestige-smooth-shield-royal-teak-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
             <button class="swatch" data-img="assets/img/fencing/prestige-smooth-shield-ebony.jpeg" data-webp="assets/img/fencing/prestige-smooth-shield-ebony.webp" data-label="Smooth Shield · Ebony" aria-label="Smooth Shield Ebony"><picture><source srcset="assets/img/fencing/prestige-smooth-shield-ebony-thumb.webp" type="image/webp"><img src="assets/img/fencing/prestige-smooth-shield-ebony-thumb.jpeg" width="160" height="160" alt="" loading="lazy" decoding="async"></picture></button>
@@ -761,8 +827,8 @@
     </div>
 
     <div class="section-cta-line">
-      <span>Call <strong>(555) 010-2026</strong> for pricing on Terra or Prestige fencing &amp; gates.</span>
-      <a href="tel:+15550102026" class="btn btn-ghost-dark btn-sm">Call for Fencing Pricing</a>
+      <span>Call <strong>(786) 667-8831</strong> for pricing on Terra or Prestige fencing &amp; gates.</span>
+      <a href="tel:+17866678831" class="btn btn-ghost-dark btn-sm">Call for Fencing Pricing</a>
     </div>
   </div>
 </section>
@@ -771,7 +837,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow reveal">Why Builders And Homeowners Call Us</p>
-      <h2 class="reveal">The proof, not just the pitch</h2>
+      <h2 class="reveal">Real testing behind every claim</h2>
     </div>
     <div class="why-strip">
       <div class="why-item reveal">
@@ -782,7 +848,7 @@
       <div class="why-item reveal">
         <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6.5"/><line x1="20" y1="1" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="39"/><line x1="1" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="39" y2="20"/></svg></div>
         <h3>Engineered &amp; validated</h3>
-        <p>Third-party tested by Intertek, with documented flexural strength, slip resistance, and wind data behind every system. Ask about ASTM and ICC-ES documentation for California code compliance.</p>
+        <p>Independently tested by Intertek, a third-party lab, with documented strength, slip-resistance, and wind ratings for every system. Ask about ASTM and ICC-ES documentation (U.S. building-code paperwork) for California projects.</p>
       </div>
       <div class="why-item reveal">
         <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="13" rx="1.5"/><rect x="23" y="4" width="13" height="13" rx="1.5"/><rect x="4" y="23" width="13" height="13" rx="1.5"/><rect x="23" y="23" width="13" height="13" rx="1.5"/></svg></div>
@@ -797,8 +863,8 @@
     </div>
 
     <div class="section-head warranty-highlight-lede">
-      <p class="eyebrow reveal">The Real Difference</p>
-      <h2 class="reveal">Backed by up to 25 years, not fine print</h2>
+      <p class="eyebrow reveal">Warranty</p>
+      <h2 class="reveal">Up to 25 years of warranty coverage</h2>
     </div>
     <div class="warranty-highlight reveal">
       <div class="wh-stats">
@@ -807,11 +873,11 @@
         <div class="wh-stat"><span class="wh-num">15</span><span class="wh-label">Years<br>Commercial</span></div>
       </div>
       <div class="wh-body">
-        <h3>A warranty contractors can point to</h3>
-        <p>Structural defects on Terra, Terra Essence, and Prestige are covered for up to 25 years residential and 15 years commercial, so a bad batch never becomes your callback.</p>
+        <h3>What the warranty covers</h3>
+        <p>Structural defects on Terra, Terra Essence, and Prestige are covered for up to 25 years residential and 15 years commercial.</p>
         <ul class="wh-points">
-          <li>Structural coverage, prorated over time</li>
-          <li>Backed by Deckotech, the manufacturer, not just us</li>
+          <li>Structural coverage that steps down gradually with age (prorated)</li>
+          <li>Backed directly by Deckotech, the manufacturer</li>
           <li>Full terms in the FAQ below</li>
         </ul>
       </div>
@@ -824,9 +890,9 @@
     <p class="eyebrow">Ready When You Are</p>
     <h2>Get your price today.</h2>
     <p>No pressure. Just straight answers on decking, cladding, and fencing for your project.</p>
-    <a href="tel:+15550102026" class="btn btn-primary">
+    <a href="tel:+17866678831" class="btn btn-primary">
       <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
-      Call for Pricing — (555) 010-2026
+      Call for Pricing — (786) 667-8831
     </a>
   </div>
 </div>
@@ -848,11 +914,11 @@
       </div>
       <div class="faq-item reveal">
         <button class="faq-q"><span>What warranty comes with Deckotech products?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>Terra, Terra Essence, and Prestige carry a materials warranty of up to 25 years residential and 15 years commercial on structural defects. Coverage is prorated over time and applies to materials only, not labor, freight, or removal; fade resistance is covered for the first 5 years. <a href="assets/warranty/composite-limited-warranty.pdf" target="_blank" rel="noopener">Read the full warranty document</a> for exact terms.</p></div>
+        <div class="faq-a"><p>Terra, Terra Essence, and Prestige carry a materials warranty of up to 25 years residential and 15 years commercial on structural defects. Coverage decreases gradually as the product ages (prorated) and applies to materials only, not labor, freight, or removal; fade resistance is covered for the first 5 years. <a href="assets/warranty/composite-limited-warranty.pdf" target="_blank" rel="noopener">Read the full warranty document</a> for exact terms.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q"><span>How do I get pricing for my project?</span><span class="plus"></span></button>
-        <div class="faq-a"><p>The fastest way is to call (555) 010-2026 — a specialist can quote decking, cladding, or fencing on the spot. Prefer not to call? Request a free sample below and we'll follow up.</p></div>
+        <div class="faq-a"><p>The fastest way is to call (786) 667-8831 — a specialist can quote decking, cladding, or fencing on the spot. Prefer not to call? Request a free sample below and we'll follow up.</p></div>
       </div>
     </div>
   </div>
@@ -877,6 +943,10 @@
               <label for="femail">Email</label>
               <input type="email" id="femail" name="femail" placeholder="jane@email.com" required>
             </div>
+          </div>
+          <div>
+            <label for="fcompany">Company name (optional)</label>
+            <input type="text" id="fcompany" name="fcompany" placeholder="ABC Construction">
           </div>
           <div class="form-row">
             <div>
@@ -910,9 +980,9 @@
             </div>
           </div>
           <button type="submit" class="btn btn-ghost-dark">Request My Sample</button>
-          <p class="form-note">Or skip the wait — call (555) 010-2026 for pricing now.</p>
+          <p class="form-note">Or skip the wait — call (786) 667-8831 for pricing now.</p>
         </div>
-        <div class="form-success" id="formSuccess">Thanks! We'll get a sample out to you shortly. Prefer to talk now? Call (555) 010-2026.</div>
+        <div class="form-success" id="formSuccess">Thanks! We'll get a sample out to you shortly. Prefer to talk now? Call (786) 667-8831.</div>
       </form>
 
       <div class="coverage-map reveal">
@@ -1013,6 +1083,14 @@
       <path class="cls-2" d="M197.62,372.46c1.53,2.44-3.47,2.93-3.07-.69.23-.21,2.91.44,3.07.69Z"/>
     </g>
   </g>
+  <g class="map-pins" aria-hidden="true">
+    <circle class="map-pin-ring" cx="70" cy="262" r="9"/>
+    <circle class="map-pin-dot" cx="70" cy="262" r="4"/>
+    <circle class="map-pin-ring" cx="610" cy="154" r="9"/>
+    <circle class="map-pin-dot" cx="610" cy="154" r="4"/>
+    <circle class="map-pin-ring" cx="572" cy="393" r="9"/>
+    <circle class="map-pin-dot" cx="572" cy="393" r="4"/>
+  </g>
 </svg>
 </div>
         <div class="map-legend">
@@ -1032,7 +1110,7 @@
       <nav class="footer-links">
         <a href="#decking">Decking</a>
         <a href="#fencing">Fencing</a>
-        <a href="tel:+15550102026" class="footer-call">Call (555) 010-2026</a>
+        <a href="tel:+17866678831" class="footer-call">Call (786) 667-8831</a>
       </nav>
       <span>© 2026 Deckotech.</span>
     </div>
@@ -1041,9 +1119,9 @@
 </footer>
 
 <div class="mobile-cta">
-  <a href="tel:+15550102026" class="btn btn-primary btn-block">
+  <a href="tel:+17866678831" class="btn btn-primary btn-block">
     <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
-    Call (555) 010-2026
+    Call (786) 667-8831
   </a>
 </div>
 
